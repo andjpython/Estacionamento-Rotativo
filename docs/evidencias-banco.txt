@@ -1,0 +1,60 @@
+DBCC CHECKDB (N'EstacionamentoRotativo') WITH NO_INFOMSGS, ALL_ERRORMSGS, MAXDOP=1 linhas retornadas 0
+DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS, ALL_ERRORMSGS linhas retornadas 0
+Instante SQL 2026-12-20T19:15:07.7158979Z
+Tabelas ausentes/adicionais 0 0
+dbo.acessos_externos 0
+dbo.funcionarios 3
+dbo.historico 61
+dbo.moradores 5
+dbo.ocupacoes 2
+dbo.status_registro 3
+dbo.tipos_acesso 9
+dbo.tipos_vaga 3
+dbo.vagas 45
+dbo.veiculos 6
+rotativo.users 0
+foreign_keys [(15, 0)]
+check_constraints [(15, 0)]
+indices, PK, desativados [(30, 11, 0)]
+grupos CPF duplicado 0
+matricula duplicada 0
+morador sem unidade 0
+morador sem veiculo ativo 0
+placa externa ativa duplicada 0
+acesso externo cronologia invalida 0
+historico detalhes invalidos 0
+historico sem vinculo de funcionario 25
+eventos repetidos por chave parcial 0
+supervisor ativo sem conta 0
+master ativo 0
+intervalos sobrepostos 0
+duplicidade ativa o.vaga_id 0
+duplicidade ativa o.veiculo_id 0
+duplicidade ativa m.cpf 0
+duplicidade ativa m.bloco,m.apartamento 0
+prazo excedido 2
+cronologia 0
+status 0
+incompativel 0
+sem operador 2
+CPF invalido 0
+placas invalidas, repetidas 0 0
+vagas por categoria e ocupacao Counter({('pne', False): 15, ('moto', False): 15, ('comum', False): 13, ('comum', True): 2})
+numeracao divergente 0
+veiculos somente SQL / somente arquivo 1 1
+vagas somente SQL / somente arquivo 0 0
+funcionarios somente SQL / somente arquivo 0 0
+historico somente SQL / somente arquivo 0 0
+acessos_externos somente SQL / somente arquivo 0 0
+CPF com dados divergentes no arquivo 1
+historico acao e detalhes coincidentes 61
+chaves de data historico Counter({('data',): 40, ('data_saida',): 21})
+vaga ocupada comum mesmo instante False
+vaga ocupada comum mesmo instante False
+horario historico divergente 61
+Comparacao dos eventos de entrada com ocupacoes abertas (pares, numeros divergentes) [(2, 2)]
+Diferenca em segundos por faixa de minuto Counter({-10800: 61})
+datetime 2026-01-01T14:00:00Z
+str 2026-01-01T17:00:00Z
+completa mediana e p95 (ms) 14.943 39.092
+resumo mediana e p95 (ms) 0.715 5.263

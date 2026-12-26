@@ -1,0 +1,67 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #123451
+skinparam ArrowColor #346586
+skinparam ArrowThickness 1.3
+skinparam RoundCorner 12
+skinparam nodesep 28
+skinparam ranksep 40
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #A2DBD5
+skinparam sequenceMessageAlign center
+skinparam classBackgroundColor #EAF5F8
+skinparam classBorderColor #287786
+skinparam componentBackgroundColor #EAF5F8
+skinparam componentBorderColor #287786
+skinparam usecaseBackgroundColor #EAF5F8
+skinparam usecaseBorderColor #287786
+skinparam rectangleBackgroundColor #EAF5F8
+skinparam rectangleBorderColor #287786
+skinparam activityBackgroundColor #EAF5F8
+skinparam activityBorderColor #287786
+skinparam participantBackgroundColor #EAF5F8
+skinparam participantBorderColor #287786
+skinparam nodeBackgroundColor #EAF5F8
+skinparam nodeBorderColor #287786
+skinparam databaseBackgroundColor #EAF5F8
+skinparam databaseBorderColor #287786
+skinparam entityBackgroundColor #EAF5F8
+skinparam entityBorderColor #287786
+skinparam interfaceBackgroundColor #EAF5F8
+skinparam interfaceBorderColor #287786
+skinparam queueBackgroundColor #EAF5F8
+skinparam queueBorderColor #287786
+skinparam artifactBackgroundColor #EAF5F8
+skinparam artifactBorderColor #287786
+node "Celular" {
+ artifact "Navegador móvel" as M
+}
+node "Portaria" {
+ artifact "Navegador do operador" as T
+}
+node "Servidor web proposto" {
+ [Proxy HTTPS] as P
+ [Waitress + Flask] as W
+ [Processo de prazos] as J
+}
+node "Rede restrita" {
+ database "SQL Server\nBase operacional" as D
+ [Cópias protegidas\nDestino independente] as B
+}
+cloud "Serviço de e-mail\na definir" as E #FFF0D8
+node "Processamento local futuro" {
+ [YOLO e OCR] as Y #FFF0D8
+}
+M --> P : HTTPS
+T --> P : HTTPS
+P --> W : loopback
+W --> D : ODBC 18
+J --> D : avisos
+J --> E : entrega autenticada
+D --> B : backup
+Y ..> P : API autenticada
+@enduml
