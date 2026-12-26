@@ -1,0 +1,87 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #123451
+skinparam ArrowColor #346586
+skinparam ArrowThickness 1.3
+skinparam RoundCorner 12
+skinparam nodesep 28
+skinparam ranksep 40
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #A2DBD5
+skinparam sequenceMessageAlign center
+skinparam classBackgroundColor #EAF5F8
+skinparam classBorderColor #287786
+skinparam componentBackgroundColor #EAF5F8
+skinparam componentBorderColor #287786
+skinparam usecaseBackgroundColor #EAF5F8
+skinparam usecaseBorderColor #287786
+skinparam rectangleBackgroundColor #EAF5F8
+skinparam rectangleBorderColor #287786
+skinparam activityBackgroundColor #EAF5F8
+skinparam activityBorderColor #287786
+skinparam participantBackgroundColor #EAF5F8
+skinparam participantBorderColor #287786
+skinparam nodeBackgroundColor #EAF5F8
+skinparam nodeBorderColor #287786
+skinparam databaseBackgroundColor #EAF5F8
+skinparam databaseBorderColor #287786
+skinparam entityBackgroundColor #EAF5F8
+skinparam entityBorderColor #287786
+skinparam interfaceBackgroundColor #EAF5F8
+skinparam interfaceBorderColor #287786
+skinparam queueBackgroundColor #EAF5F8
+skinparam queueBorderColor #287786
+skinparam artifactBackgroundColor #EAF5F8
+skinparam artifactBorderColor #287786
+left to right direction
+actor Morador as M
+actor Porteiro as P
+actor Supervisor as S
+actor Master as A
+actor "Administração\ncompetência a validar" as D
+actor "Cadastro externo" as E
+actor "Câmera futura" as C
+rectangle "Estacionamento rotativo" {
+usecase "Consultar vagas e histórico próprio\nCU07 · CU08 · CU25" as U1
+usecase "Receber aviso de excesso\nCU24" as U2
+usecase "Acessar pelo celular conforme perfil\nCU09" as U3
+usecase "Autenticar equipe e encerrar turno\nCU03" as U4
+usecase "Gerir funcionários conforme nível\nCU04" as U5
+usecase "Consultar cadastro oficial\nCU01" as U6
+usecase "Manter vínculo do veículo\nCU02 · CU18" as U7
+usecase "Identificar passagem e ordenar fila\nCU11 · CU12 · CU29" as U8
+usecase "Atribuir vaga e registrar saída\nCU05 · CU06 · CU13 · CU19" as U9
+usecase "Controlar prazos e converter acesso\nCU14 · CU23 · CU28" as U10
+usecase "Registrar acessos externos\nCU15 · CU16 · CU17 · CU20 · CU21" as U11
+usecase "Registrar visita e avaliar exceção\nCU22" as U12
+usecase "Tratar indisponibilidade do banco\nCU10" as U13
+usecase "Revisar ocorrência e evidências\nCU26 · CU27" as U14
+}
+M -- U1
+M -- U2
+M -- U3
+P -- U3
+P -- U4
+P -- U8
+P -- U9
+P -- U10
+P -- U11
+P -- U12
+P -- U13
+S -- U12
+S -- U7
+S -- U4
+S -- U5
+S -- U3
+A -- U5
+A -- U3
+A -- U4
+D -- U14
+U6 -- E
+U8 -- C
+U8 ..> U6 : consulta por vínculo
+@enduml

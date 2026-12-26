@@ -1,0 +1,108 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #123451
+skinparam ArrowColor #346586
+skinparam ArrowThickness 1.3
+skinparam RoundCorner 12
+skinparam nodesep 28
+skinparam ranksep 40
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #A2DBD5
+skinparam sequenceMessageAlign center
+skinparam classBackgroundColor #EAF5F8
+skinparam classBorderColor #287786
+skinparam componentBackgroundColor #EAF5F8
+skinparam componentBorderColor #287786
+skinparam usecaseBackgroundColor #EAF5F8
+skinparam usecaseBorderColor #287786
+skinparam rectangleBackgroundColor #EAF5F8
+skinparam rectangleBorderColor #287786
+skinparam activityBackgroundColor #EAF5F8
+skinparam activityBorderColor #287786
+skinparam participantBackgroundColor #EAF5F8
+skinparam participantBorderColor #287786
+skinparam nodeBackgroundColor #EAF5F8
+skinparam nodeBorderColor #287786
+skinparam databaseBackgroundColor #EAF5F8
+skinparam databaseBorderColor #287786
+skinparam entityBackgroundColor #EAF5F8
+skinparam entityBorderColor #287786
+skinparam interfaceBackgroundColor #EAF5F8
+skinparam interfaceBorderColor #287786
+skinparam queueBackgroundColor #EAF5F8
+skinparam queueBorderColor #287786
+skinparam artifactBackgroundColor #EAF5F8
+skinparam artifactBorderColor #287786
+class Unidade {
+  bloco
+  apartamento
+}
+class Morador {
+  idExterno
+  direitoPcD
+}
+class VinculoResidencial {
+  inicio
+  fim
+}
+class Veiculo {
+  placa
+  categoria
+}
+class Passagem {
+  ordem
+  instante
+  canal
+}
+class Acesso {
+  modalidade
+  prazo
+  +converter()
+  +encerrar()
+}
+class Ocupacao {
+  inicio
+  limite
+  saida
+  +liberar()
+}
+class Vaga {
+  numero
+  categoria
+  ativa
+}
+class Autorizacao {
+  supervisor
+  motivo
+  validade
+}
+class PoliticaDeVagas {
+  +validarLimites()
+  +ordenarElegiveis()
+  +selecionarVaga()
+}
+class ServicoPortaria {
+  +registrarPassagem()
+  +confirmarEntrada()
+  +registrarSaida()
+}
+class Ocorrencia {
+  +avaliar()
+}
+Unidade "1" -- "0..*" VinculoResidencial
+Morador "1" -- "0..*" VinculoResidencial
+VinculoResidencial "0..1" -- "0..*" Acesso : responsável
+Veiculo "0..1" -- "0..*" Acesso : cadastrado
+Passagem "1" -- "0..1" Acesso : entrada
+Acesso "1" -- "0..1" Ocupacao
+Ocupacao "0..*" -- "1" Vaga
+Acesso "1" -- "0..*" Autorizacao
+Acesso "1" -- "0..*" Ocorrencia
+ServicoPortaria ..> PoliticaDeVagas
+ServicoPortaria ..> Acesso
+PoliticaDeVagas ..> Vaga
+@enduml

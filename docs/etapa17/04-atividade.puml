@@ -1,0 +1,80 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #123451
+skinparam ArrowColor #346586
+skinparam ArrowThickness 1.3
+skinparam RoundCorner 12
+skinparam nodesep 28
+skinparam ranksep 40
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #A2DBD5
+skinparam sequenceMessageAlign center
+skinparam classBackgroundColor #EAF5F8
+skinparam classBorderColor #287786
+skinparam componentBackgroundColor #EAF5F8
+skinparam componentBorderColor #287786
+skinparam usecaseBackgroundColor #EAF5F8
+skinparam usecaseBorderColor #287786
+skinparam rectangleBackgroundColor #EAF5F8
+skinparam rectangleBorderColor #287786
+skinparam activityBackgroundColor #EAF5F8
+skinparam activityBorderColor #287786
+skinparam participantBackgroundColor #EAF5F8
+skinparam participantBorderColor #287786
+skinparam nodeBackgroundColor #EAF5F8
+skinparam nodeBorderColor #287786
+skinparam databaseBackgroundColor #EAF5F8
+skinparam databaseBorderColor #287786
+skinparam entityBackgroundColor #EAF5F8
+skinparam entityBorderColor #287786
+skinparam interfaceBackgroundColor #EAF5F8
+skinparam interfaceBorderColor #287786
+skinparam queueBackgroundColor #EAF5F8
+skinparam queueBorderColor #287786
+skinparam artifactBackgroundColor #EAF5F8
+skinparam artifactBorderColor #287786
+start
+:Registrar ordem no portão;
+:Identificar morador e veículo;
+if (Limites por CPF e unidade respeitados?) then (sim)
+  if (Existe vaga compatível e chegou a vez?) then (sim)
+    :Atribuir vaga em transação;
+  else (não)
+    :Informar indisponibilidade;
+  endif
+else (não)
+  :Informar limite de ocupação;
+endif
+if (Ocupação confirmada?) then (não)
+ if (Morador aceita entrada temporária?) then (sim)
+  :Abrir acesso sem vaga por 15 minutos;
+ else (não)
+  stop
+ endif
+ if (Solicitou conversão dentro do prazo?) then (sim)
+  :Porteiro revalida fila, limites e vaga;
+  if (Conversão confirmada?) then (sim)
+   :Encerrar prazo temporário e iniciar ocupação;
+  else (não)
+   :Manter prazo original até saída ou nova tentativa;
+  endif
+ endif
+endif
+if (Existe ocupação?) then (sim)
+ :Exibir número e contar 72 h desde a ocupação;
+else (não)
+ :Manter somente o acesso de 15 min;
+endif
+if (Prazo ultrapassado?) then (sim)
+ :Avisar e registrar uma ocorrência para análise;
+endif
+:Registrar saída e liberar eventual vaga;
+if (Completou 72 h de estacionamento?) then (sim)
+ :Aguardar 10 min desde a saída para novo estacionamento;
+endif
+stop
+@enduml

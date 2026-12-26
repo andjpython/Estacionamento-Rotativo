@@ -1,0 +1,155 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #123451
+skinparam ArrowColor #346586
+skinparam ArrowThickness 1.3
+skinparam RoundCorner 12
+skinparam nodesep 28
+skinparam ranksep 40
+skinparam classAttributeIconSize 0
+skinparam stereotypeCBackgroundColor #A2DBD5
+skinparam sequenceMessageAlign center
+skinparam classBackgroundColor #EAF5F8
+skinparam classBorderColor #287786
+skinparam componentBackgroundColor #EAF5F8
+skinparam componentBorderColor #287786
+skinparam usecaseBackgroundColor #EAF5F8
+skinparam usecaseBorderColor #287786
+skinparam rectangleBackgroundColor #EAF5F8
+skinparam rectangleBorderColor #287786
+skinparam activityBackgroundColor #EAF5F8
+skinparam activityBorderColor #287786
+skinparam participantBackgroundColor #EAF5F8
+skinparam participantBorderColor #287786
+skinparam nodeBackgroundColor #EAF5F8
+skinparam nodeBorderColor #287786
+skinparam databaseBackgroundColor #EAF5F8
+skinparam databaseBorderColor #287786
+skinparam entityBackgroundColor #EAF5F8
+skinparam entityBorderColor #287786
+skinparam interfaceBackgroundColor #EAF5F8
+skinparam interfaceBorderColor #287786
+skinparam queueBackgroundColor #EAF5F8
+skinparam queueBorderColor #287786
+skinparam artifactBackgroundColor #EAF5F8
+skinparam artifactBorderColor #287786
+entity unidade {
+ * id : PK
+ --
+ bloco, apartamento : UQ composta
+}
+entity pessoa {
+ * id : PK
+ --
+ cpf : UQ
+ id_externo
+}
+entity vinculo {
+ * id : PK
+ --
+ pessoa_id : FK
+ unidade_id : FK
+ inicio, fim
+}
+entity veiculo {
+ * id : PK
+ --
+ placa : UQ
+ categoria
+}
+entity titularidade {
+ * id : PK
+ --
+ veiculo_id : FK
+ pessoa_id : FK
+ inicio, fim
+}
+entity conta {
+ * id : PK
+ --
+ pessoa_id : FK
+ perfil, email
+ matricula, senha_hash
+ estado
+}
+entity passagem {
+ * id : PK
+ --
+ chave_evento : UQ
+ ordem, instante, canal
+ placa_lida
+}
+entity acesso {
+ * id : PK
+ --
+ entrada_id : FK UQ
+ saida_id : FK UQ opcional
+ vinculo_id : FK opcional
+ veiculo_id : FK opcional
+ operador_id : FK
+ placa, modalidade, prazo
+}
+entity ocupacao {
+ * id : PK
+ --
+ acesso_id : FK UQ
+ vaga_id : FK
+ inicio, fim, limite
+}
+entity vaga {
+ * id : PK
+ --
+ numero : UQ
+ categoria, ativa
+}
+entity autorizacao {
+ * id : PK
+ --
+ acesso_id : FK
+ supervisor_id : FK
+ motivo, validade, tipo
+}
+entity ocorrencia {
+ * id : PK
+ --
+ acesso_id : FK
+ regra, instante, situacao
+}
+entity aviso {
+ * id : PK
+ --
+ acesso_id : FK
+ conta_id : FK
+ marco, estado
+}
+entity evento {
+ * id : PK
+ --
+ conta_id : FK opcional
+ acesso_id : FK opcional
+ acao, instante, motivo
+}
+unidade ||--o{ vinculo
+pessoa ||--o{ vinculo
+pessoa ||--o{ titularidade
+veiculo ||--o{ titularidade
+pessoa ||--o{ conta
+vinculo |o--o{ acesso
+veiculo |o--o{ acesso
+passagem ||--o| acesso : entrada
+passagem |o--o| acesso : saída
+conta ||--o{ acesso : operador
+acesso ||--o| ocupacao
+vaga ||--o{ ocupacao
+acesso ||--o{ autorizacao
+conta ||--o{ autorizacao
+acesso ||--o{ ocorrencia
+acesso ||--o{ aviso
+conta ||--o{ aviso
+conta |o--o{ evento
+acesso |o--o{ evento
+@enduml
